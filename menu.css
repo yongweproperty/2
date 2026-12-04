@@ -93,3 +93,235 @@
         h5 {
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
+        /* =========================================
+   UPGRADE ANIMASI & INTERAKSI (TANPA UBAH WARNA)
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Animasi Logo & Judul Utama */
+.a-content {
+    animation: fadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.a-content .img {
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.a-content .img:hover {
+    transform: scale(1.06) rotate(2deg);
+}
+
+/* Efek Kartu (Card Content) Lebih Hidup */
+.card-content {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    /* State awal sebelum muncul */
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+/* Class yang dipicu JavaScript saat kartu masuk layar */
+.card-content.muncul {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efek Melayang (Lift) saat Kursor di Atas Kartu */
+.card-content.muncul:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14), 0 10px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Animasi Judul Wilayah di Dalam Kartu */
+.menu-judul .card-title {
+    transition: letter-spacing 0.3s ease, transform 0.3s ease;
+}
+
+.card-content:hover .menu-judul .card-title {
+    letter-spacing: 0.8px;
+}
+
+/* Efek Tombol (Tactile & Glossy Sweep) */
+.tombol {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.25s ease, 
+                filter 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Kilauan cahaya halus melintas saat tombol di-hover */
+.tombol::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.tombol:hover::after {
+    left: 140%;
+}
+
+/* Tombol membesar sedikit saat hover & membal saat diklik */
+.tombol:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    filter: brightness(1.06); /* Mencerahkan warna asli sedikit tanpa mengubah warnanya */
+}
+
+.tombol:active {
+    transform: translateY(1px) scale(0.96);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+/* Keyframes Awal Halaman */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*ini untuk web site yang hidup */
+
+/* =========================================
+   UPGRADE ANIMASI & INTERAKSI (TANPA UBAH WARNA)
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Animasi Logo & Judul Utama */
+.a-content {
+    animation: fadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.a-content .img {
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.a-content .img:hover {
+    transform: scale(1.06) rotate(2deg);
+}
+
+/* Efek Kartu (Card Content) Lebih Hidup */
+.card-content {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    /* State awal sebelum muncul */
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+/* Class yang dipicu JavaScript saat kartu masuk layar */
+.card-content.muncul {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efek Melayang (Lift) saat Kursor di Atas Kartu */
+.card-content.muncul:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14), 0 10px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Animasi Judul Wilayah di Dalam Kartu */
+.menu-judul .card-title {
+    transition: letter-spacing 0.3s ease, transform 0.3s ease;
+}
+
+.card-content:hover .menu-judul .card-title {
+    letter-spacing: 0.8px;
+}
+
+/* Efek Tombol (Tactile & Glossy Sweep) */
+.tombol {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.25s ease, 
+                filter 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Kilauan cahaya halus melintas saat tombol di-hover */
+.tombol::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.tombol:hover::after {
+    left: 140%;
+}
+
+/* Tombol membesar sedikit saat hover & membal saat diklik */
+.tombol:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    filter: brightness(1.06); /* Mencerahkan warna asli sedikit tanpa mengubah warnanya */
+}
+
+.tombol:active {
+    transform: translateY(1px) scale(0.96);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+/* Keyframes Awal Halaman */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

@@ -270,3 +270,103 @@ summary::before {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   UPGRADE ANIMASI & INTERAKSI (TANPA UBAH WARNA)
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Efek fokus halus pada kolom cari dan dropdown */
+#searchBox,
+#filterDropdown {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease;
+}
+
+#searchBox:focus,
+#filterDropdown:focus {
+    outline: none;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Kartu properti muncul mulus & terangkat saat hover */
+.photo-card {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.45s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+}
+
+.photo-card.tampil {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.photo-card.tampil:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+}
+
+/* Transisi geser foto di dalam slider */
+.slider-track {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.slider-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.photo-card:hover .slider-track img {
+    transform: scale(1.02);
+}
+
+/* Petunjuk klik foto lebih responsif */
+.click-hint {
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.slider-wrapper:hover .click-hint {
+    transform: scale(1.06);
+}
+
+.slider-wrapper:active .click-hint {
+    transform: scale(0.95);
+}
+
+/* Badge harga promo sedikit menonjol saat kartu di-hover */
+.harga-promo {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.photo-card:hover .harga-promo {
+    transform: scale(1.03);
+}
+
+/* Sembunyikan gambar jika src masih kosong agar tidak muncul ikon rusak */
+img[src=""] {
+    display: none;
+}
+
+/* Pesan jika hasil pencarian/filter kosong */
+.empty-state {
+    width: 100%;
+    text-align: center;
+    padding: 40px 16px;
+    transition: opacity 0.3s ease;
+}
